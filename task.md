@@ -22,7 +22,7 @@
 | FR-14 | IO 面板 | M4 | 通过 | test_16_io_channels_and_auto_clear，16 路读写与解除覆盖 |
 | FR-15 | 点动 | M4 | 通过 | test_all_jogs，12 轴向正反各一次，越限拒绝 |
 | FR-16 | 可视化 | M4 | 通过 | Tk 控件导入测试与实际 MuJoCo 画面，自动抓放 3/3 |
-| FR-17 | 交付 | M5 | 待验证 | README、依赖、源码、原题、Git 仓库，待解压复验 |
+| FR-17 | 交付 | M5 | 通过 | 解压后 `git fsck --full` 通过，79 项测试通过，无窗抓放 3/3 |
 
 ## 2. 问题与风险
 
@@ -41,6 +41,7 @@
 - `python -m pytest -q tests/test_runtime.py tests/test_station.py tests/test_gui.py` 覆盖受限语法、逐语句执行、程序持久化、点动、IO 与导入。真实 Tk 窗口中读取 644×336 的 MuJoCo 视图，调用控件完成点动和三件抓放。窗口默认居中。
 - GUI 测试在 Tk 无法创建窗口时会跳过。一次回归跳过 1 项，立即单独执行 `python -m pytest -q -rs tests/test_gui.py` 两项均通过。
 - 更新 README 的启动、脚本 API、示例、评测及功能边界。GitHub 推送由用户自行完成。
+- **FR-17 / T-17**　将 Git 跟踪文件和 .git 打包，在独立临时目录解压。`git fsck --full` 通过，`python -m pytest -q -rs` 共 79 项通过，无跳过。`python -m simos --headless examples/demo.json` 返回 ok=true，3 件均通过，仿真用时 21.45 s。复验后工作区干净。
 
 ### 2026-12-18 · M1 建模与正解
 
