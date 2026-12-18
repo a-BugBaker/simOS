@@ -1,0 +1,25 @@
+msg = recv()
+if msg["cmd"] == "pick_place":
+    for part in msg["planes"]:
+        do_set(0, 1)
+        wait(di_get(0))
+        do_set(0, 0)
+        wait(di_get(2), 1000)
+        movej(ik(part["above"]))
+        movel(part["pick"])
+        do_set(1, 1)
+        wait(di_get(1), 1000)
+        movel(part["above"])
+        movej(ik(msg["above_place"]))
+        movel(msg["place"])
+        do_set(1, 0)
+        wait(di_get(1) == 0, 1000)
+        movel(msg["above_place"])
+        sleep(220)
+elif msg["cmd"] == "movej":
+    movej(msg["q"])
+elif msg["cmd"] == "movel":
+    movel(msg["pose"])
+else:
+    fail("未知控制命令")
+reply()

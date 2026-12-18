@@ -1,0 +1,3 @@
+# 保留原始考题的逐字节内容，避免 Git 跨平台转换换行符。
+Task/robot_spec.json -text
+Task/README.md -text

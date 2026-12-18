@@ -1,0 +1,10 @@
+{
+  "id": "demo",
+  "speed": {"joint": 90, "cartesian": 200, "angular": 120},
+  "planes": [
+    {"id": 0, "t": 0, "pos": [900, 0, 0], "euler": [30, 0, 180], "length": 300, "width": 220},
+    {"id": 1, "t": 2, "pos": [700, 250, 0], "euler": [-40, 12, 192], "length": 320, "width": 240},
+    {"id": 2, "t": 4, "pos": [1050, -200, 0], "euler": [80, -10, 175], "length": 280, "width": 210}
+  ],
+  "place": {"pos": [-600, 300, 0], "euler": [0, 0, 180]}
+}
